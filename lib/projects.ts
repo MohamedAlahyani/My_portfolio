@@ -44,7 +44,7 @@ export const projects: ProjectCaseStudy[] = [
     architecture: { summary: "The web application and worker share a repository and database. Route handlers manage workspace requests and integration callbacks. A durable PostgreSQL job queue coordinates synchronization with Shopify.", nodes: [{ title: "Merchant interface", description: "Next.js workspace and detail pages" }, { title: "Application & worker", description: "Route handlers, validation and synchronization jobs" }, { title: "Data & integration", description: "PostgreSQL, Prisma and Shopify" }] },
     contributions: ["Independently developed the merchant interface and application structure.", "Implemented Shopify connection and synchronization workflows.", "Designed workspace-scoped data relationships and durable job handling."],
     scopeNote: "The reviewed implementation uses a synthetic development store. Production authentication and provider approvals remain prerequisites for a public release. WhatsApp operations, courier workflows and billing are outside the reviewed implementation.",
-    tags: ["Next.js", "PostgreSQL", "Prisma", "Shopify API"], image: "/projects/ordervia-cover.svg", gallery: [],
+    tags: ["Next.js", "PostgreSQL", "Prisma", "Shopify API"], image: "/projects/ordervia-cover.png", gallery: [],
   },
   {
     slug: "latelier-groupe", title: "L’ATELIER GROUPE", category: "Freelance", discipline: "Beauty & wellness platform",
@@ -112,7 +112,7 @@ export const projects: ProjectCaseStudy[] = [
     stack: [{ layer: "Frontend", technologies: ["Next.js", "React", "TypeScript", "GSAP"] }, { layer: "Backend", technologies: ["Next.js Route Handlers", "Better Auth", "Zod"] }, { layer: "Database", technologies: ["PostgreSQL", "Prisma", "Neon"] }, { layer: "Infrastructure", technologies: ["Vercel Blob"] }],
     architecture: { summary: "Public and administrative pages share server-side service modules. Route handlers validate input and apply access controls. Prisma connects the appointment and content model to PostgreSQL, with an object-storage integration for managed media.", nodes: [{ title: "Public & admin interfaces", description: "Treatment pages, requests and operations" }, { title: "Application services", description: "Validation, authentication and slot rules" }, { title: "Persistence & media", description: "PostgreSQL, Prisma and media storage" }] },
     contributions: ["Independently developed the practice website and administration workspace.", "Implemented appointment validation, availability handling and record management.", "Connected authentication, relational storage and content-management interfaces."],
-    tags: ["Next.js", "Prisma", "PostgreSQL", "Better Auth"], image: "/projects/luxurysmile-cover.svg", gallery: [],
+    tags: ["Next.js", "Prisma", "PostgreSQL", "Better Auth"], image: "/projects/luxurysmile-cover.png", gallery: [],
   },
   {
     slug: "wafaebio-shop", title: "Wafaebio Shop", category: "Freelance", discipline: "Multilingual e-commerce storefront",

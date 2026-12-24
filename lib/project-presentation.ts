@@ -6,7 +6,7 @@ export interface ProjectMedia {
   caption: string
   width: number
   height: number
-  kind: "capture" | "asset"
+  kind: "capture" | "asset" | "cover"
 }
 export interface ProjectVisual {
   frames: ProjectMedia[]
@@ -16,12 +16,15 @@ export interface ProjectVisual {
 }
 
 const frames: Record<string, ProjectMedia[]> = {
+  "ordervia": [
+    { src: "/projects/ordervia-cover.png", alt: "Ordervia dashboard mockup with order metrics, recent orders and delivery workflow", caption: "Project mockup with demo data.", width: 1672, height: 941, kind: "cover" },
+  ],
   "latelier-groupe": [
     { src: "/projects/atelier-public-website.webp", alt: "L'ATELIER public website preview with service universes and establishment discovery", caption: "Actual public website preview. Editorial imagery includes labeled inspiration visuals.", width: 1440, height: 2161, kind: "capture" },
     { src: "/projects/atelier-service-page.webp", alt: "L'ATELIER Femme hair-service page and establishment selection", caption: "Actual service-page preview. Inspiration photography is identified in the interface.", width: 1440, height: 1000, kind: "capture" },
   ],
   "luxurysmile": [
-    { src: "/projects/luxurysmile-practice-asset.webp", alt: "Dental practice interior image from the LuxurySmile website assets", caption: "Website visual asset; this is a practice photograph, not an application screenshot.", width: 987, height: 1024, kind: "asset" },
+    { src: "/projects/luxurysmile-cover.png", alt: "LuxurySmile dental clinic website mockup in a browser frame", caption: "Project website mockup.", width: 1672, height: 941, kind: "cover" },
   ],
   "daybridge": [
     { src: "/projects/daybridge-overview.webp", alt: "Daybridge project overview using synthetic test records", caption: "Actual application capture. Names, projects and figures are synthetic test data.", width: 1440, height: 1375, kind: "capture" },
