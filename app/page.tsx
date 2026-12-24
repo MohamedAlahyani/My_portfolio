@@ -1,10 +1,13 @@
 import Link from "next/link"
 import { ArrowRight, Github, Linkedin, Mail, InstagramIcon } from "lucide-react"
-import { SiLeetcode } from "react-icons/si";
+
 
 import { Button } from "@/components/ui/button"
-import { ProjectCard } from "@/components/project-card"
-import { SkillBadge } from "@/components/skill-badge"
+import { ProjectsSection } from "@/components/projects-section"
+import { SkillsSection } from "@/components/skills-section"
+import { ServicesSection } from "@/components/services-section"
+import { aboutParagraphs } from "@/lib/portfolio-content"
+import { CvLink } from "@/components/cv-link"
 import { Timeline } from "@/components/timeline"
 import { ContactForm } from "@/components/contact-form"
 import { CreativeHero } from "@/components/creative-hero"
@@ -14,29 +17,7 @@ import { ScrollProgress } from "@/components/scroll-progress"
 import { SectionHeading } from "@/components/section-heading"
 import { GlassmorphicCard } from "@/components/glassmorphic-card"
 import { VersionButton } from "@/components/version"
-import { redirect } from 'next/navigation'
-
-// Import fetching functions
-import{
-  getAboutMeData,
-  getProjectsData,
-  getSkillsData,
-  getExperienceData,
-  getContactInfoData,
-  getHeroSectionData,
-}from "@/lib/data-service"
-
-
-export default async function Portfolio() {
-
-  const [aboutMe, projects, skills, experience, contactInfo, heroSection] = await Promise.all([
-    getAboutMeData(),
-    getProjectsData(),
-    getSkillsData(),
-    getExperienceData(),
-    getContactInfoData(),
-    getHeroSectionData(),
-  ])
+export default function Portfolio() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-zinc-900 via-zinc-900 to-black text-white overflow-hidden">
       <MouseFollower />
@@ -53,10 +34,10 @@ export default async function Portfolio() {
         </div>
 
         <div className="container relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
+          <div className="space-y-6 py-24 lg:py-16">
             <div className="inline-block w-full text-center md:text-left md:w-auto">
               <div className="relative px-3 py-1 text-sm font-medium rounded-full bg-white/10 backdrop-blur-sm border border-white/20 mb-4">
-                <span className="relative z-10">Computer Scientist & Creative Developer</span>
+                <span className="relative z-10">Full-Stack Developer &amp; Software Engineer</span>
                 <span className="absolute inset-0 rounded-full bg-gradient-to-r from-purple-500/20 to-pink-500/20 animate-pulse"></span>
               </div>
             </div>
@@ -67,13 +48,13 @@ export default async function Portfolio() {
               </span>
             </h1>
             <p className="text-xl text-zinc-400 max-w-[600px]">
-              I am passionate about my work and create quality digital experiences using code and creativity.
+              Building scalable web applications, business management platforms and automation solutions.
             </p>
             <div className="flex flex-wrap gap-4 pt-4 justify-center md:justify-start">
             <Link href="#projects">
               <Button className="relative overflow-hidden group bg-gradient-to-r from-purple-500 to-pink-500 border-0">
                 <span className="relative z-10 flex items-center">
-                  View Projects
+                  Explore My Work
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
                 <span className="absolute inset-0 bg-gradient-to-r from-pink-500 to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
@@ -84,9 +65,10 @@ export default async function Portfolio() {
                 variant="outline"
                 className="border-zinc-700 hover:text-purple-400 hover:border-purple-500 text-black hover:bg-purple-500/10"
               >
-                Contact Me
+                Let&apos;s Work Together
               </Button>
               </Link>
+              <CvLink />
         
 
             </div>
@@ -101,7 +83,7 @@ export default async function Portfolio() {
                   <span className="sr-only">GitHub</span>
                 </Button>
               </Link>
-              <Link href="https://www.linkedin.com/public-profile/settings?trk=d_flagship3_profile_self_view_public_profile" target="_blank" rel="noopener noreferrer">
+              <Link href="https://www.linkedin.com/in/mohamedalahiyani" target="_blank" rel="noopener noreferrer">
                 <Button
                   variant="ghost"
                   size="icon"
@@ -177,18 +159,11 @@ export default async function Portfolio() {
 
             <div className="space-y-6">
               <GlassmorphicCard>
-                <p className="text-lg text-zinc-300">
-                As a passionate Computer Scientist, I have experience in creating web applications and digital products. 
-                My expertise lies in front-end development, though I am also skilled in back-end technologies.
-                </p>
-                <p className="text-lg text-zinc-300 mt-4">
-                  My journey in tech began even before I started university, sparked by a strong interest in software development.
-                  Now, as a Computer Science student, I've had the opportunity to work on various projects to create intuitive, high-performing, and accessible digital experiences.
-                </p>
-                <p className="text-lg text-zinc-300 mt-4">
-                  When I'm not coding, you can find me exploring new technologies, contributing to open-source projects,
-                  and staying up-to-date with the latest industry trends.
-                </p>
+                <div className="space-y-4">
+                  {aboutParagraphs.map((paragraph) => (
+                    <p key={paragraph} className="text-lg leading-relaxed text-zinc-300">{paragraph}</p>
+                  ))}
+                </div>
 
                 <div className="grid grid-cols-2 gap-4 mt-8">
                   <div className="space-y-1">
@@ -210,7 +185,7 @@ export default async function Portfolio() {
                 </div>
 
                 <div className="mt-8">
-                  <Button className="bg-zinc-800 hover:bg-zinc-700 text-white">Download Resume</Button>
+                  <CvLink />
                 </div>
               </GlassmorphicCard>
             </div>
@@ -218,94 +193,9 @@ export default async function Portfolio() {
         </div>
       </section>
 
-      {/* Skills Section */}
-      <section id="skills" className="py-32 relative">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-1/3 left-1/4 w-64 h-64 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10"></div>
-        </div>
+      <SkillsSection />
 
-        <div className="container relative z-10">
-          <SectionHeading title="My Skills" subtitle="Technologies I work with" />
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mt-16">
-            <SkillBadge name="JavaScript" level={90} />
-            <SkillBadge name="Python" level={95} />
-            <SkillBadge name="React" level={95} />
-            <SkillBadge name="Next.js" level={80} />
-            <SkillBadge name="Node.js" level={80} />
-            <SkillBadge name="HTML/CSS" level={95} />
-            <SkillBadge name="Tailwind CSS" level={90} />
-            <SkillBadge name="C" level={85} />
-            <SkillBadge name="Mongodb" level={70} />
-            <SkillBadge name="Java" level={65} />
-            <SkillBadge name="Git" level={85} />
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="projects" className="py-32 relative">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-1/4 left-1/3 w-64 h-64 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10"></div>
-          <div className="absolute bottom-1/3 right-1/4 w-64 h-64 bg-yellow-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10"></div>
-        </div>
-
-        <div className="container relative z-10">
-          <SectionHeading title="Featured Projects" subtitle="Some of my recent work" />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
-            <ProjectCard
-              title="Club-website"
-              description="A digital platform designed to promote the activities, events, and mission of our university’s Humanitarian Club."
-              tags={["Next.js", "Tailwind CSS"]}
-              image="/club.png?height=400&width=600"
-              demoUrl=""//To do later
-              repoUrl=""//To do later
-            />
-            <ProjectCard
-              title="Task Management App"
-              description="A collaborative task management application with real-time updates."
-              tags={["React", "Tailwind CSS","Node.js"]}
-              image="/Task management.jpeg?height=400&width=600"
-              demoUrl=""//To add later
-              repoUrl=""//To add later
-            />
-            <ProjectCard
-              title="AI Content Generator"
-              description="An AI-powered content generation tool using OpenAI's GPT models."
-              tags={["Next.js", "OpenAI API", "Node.js", "MongoDB"]}
-              image="/Ai.jpeg?height=400&width=600"
-              demoUrl=""//To do later
-              repoUrl=""//To do later
-            />
-            <ProjectCard
-              title="Fitness Tracker"
-              description="A mobile-first fitness tracking application with data visualization."
-              tags={["React Native", "TypeScript", "Node.js", "Mongodb"]}
-              image="/fitness.jpeg?height=200&width=600"
-              demoUrl=""//To do later
-              repoUrl=""//To do later
-            />
-            <ProjectCard
-              title="Weather Dashboard"
-              description="A beautiful weather dashboard with forecasts and historical data."
-              tags={["React", "Weather API", "Node.js"]}
-              image="/Weather.jpeg?height=400&width=600"
-              demoUrl=""//To do later
-              repoUrl=""//To do later
-            />
-            <ProjectCard
-              title="Portfolio Website"
-              description="This portfolio website built with Next.js and Tailwind CSS."
-              tags={["Next.js", "Tailwind CSS"]}
-              image="/placeholder.svg?height=400&width=600"
-              demoUrl=""//To do later
-              repoUrl=""//To do later
-            />
-          </div>
-        </div>
-      </section>
+      <ProjectsSection />
 
       {/* Experience Section */}
       <section id="experience" className="py-32 relative">
@@ -315,13 +205,15 @@ export default async function Portfolio() {
         </div>
 
         <div className="container relative z-10">
-          <SectionHeading title="Education" subtitle="My professional journey" />
+          <SectionHeading title="Experience & Education" subtitle="Freelance work, international learning and engineering foundations" />
 
           <div className="mt-16">
             <Timeline />
           </div>
         </div>
       </section>
+
+      <ServicesSection />
 
       {/* Contact Section */}
       <section id="contact" className="py-32 relative">
@@ -403,7 +295,7 @@ export default async function Portfolio() {
                 <span className="sr-only">GitHub</span>
               </Button>
             </Link>
-            <Link href="https://www.linkedin.com/public-profile/settings?trk=d_flagship3_profile_self_view_public_profile" target="_blank" rel="noopener noreferrer">
+            <Link href="https://www.linkedin.com/in/mohamedalahiyani" target="_blank" rel="noopener noreferrer">
               <Button
                 variant="ghost"
                 size="icon"

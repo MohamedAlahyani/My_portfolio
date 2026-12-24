@@ -3,29 +3,7 @@
 import { motion } from "framer-motion"
 import { useMobile } from "@/hooks/use-mobile"
 
-const experiences = [
-  {
-    title: "Bachelor of Science in Computer Science",
-    company: "Al Akhawayn University.",
-    period: "2023 - Present",
-    description:
-      "Studying core topics like programming, data structers, algorithms, and databases. Building strong technical skills through projects and hands-on learning.",
-  },
-  {
-    title: "Minor in Business Administartion",
-    company: "Al AKhawayn University.",
-    period: "2023 - Present",
-    description:
-      "Learning the fundamentals of business, including management, marketing, finance, and entrepreneurship to complement my technical background",
-  },
-  {
-    title: "Baccalaureat ",
-    company: "Groupe Scolaire Alexandre",
-    period: "2017 - 2023",
-    description:
-      "Graduated with a specialization in Science (Physics)",
-  },
-]
+import { professionalJourney as experiences } from "@/lib/portfolio-content"
 
 export function Timeline() {
   const isMobile = useMobile()

@@ -1,0 +1,132 @@
+{
+  "collection": "Simple Icons",
+  "license": "CC0-1.0",
+  "icons": [
+    {
+      "name": "React",
+      "file": "react.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/react.svg",
+      "color": "#61DAFB"
+    },
+    {
+      "name": "Next.js",
+      "file": "nextdotjs.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/nextdotjs.svg",
+      "color": "#000000"
+    },
+    {
+      "name": "TypeScript",
+      "file": "typescript.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/typescript.svg",
+      "color": "#3178C6"
+    },
+    {
+      "name": "JavaScript",
+      "file": "javascript.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/javascript.svg",
+      "color": "#F7DF1E"
+    },
+    {
+      "name": "Tailwind CSS",
+      "file": "tailwindcss.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/tailwindcss.svg",
+      "color": "#06B6D4"
+    },
+    {
+      "name": "Node.js",
+      "file": "nodedotjs.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/nodedotjs.svg",
+      "color": "#5FA04E"
+    },
+    {
+      "name": "Python",
+      "file": "python.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/python.svg",
+      "color": "#3776AB"
+    },
+    {
+      "name": "Spring Boot",
+      "file": "springboot.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/springboot.svg",
+      "color": "#6DB33F"
+    },
+    {
+      "name": "PostgreSQL",
+      "file": "postgresql.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/postgresql.svg",
+      "color": "#4169E1"
+    },
+    {
+      "name": "Prisma",
+      "file": "prisma.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/prisma.svg",
+      "color": "#2D3748"
+    },
+    {
+      "name": "MongoDB",
+      "file": "mongodb.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/mongodb.svg",
+      "color": "#47A248"
+    },
+    {
+      "name": "Neon",
+      "file": "neon.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/neon.svg",
+      "color": "#34D59A"
+    },
+    {
+      "name": "Drizzle",
+      "file": "drizzle.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/drizzle.svg",
+      "color": "#C5F74F"
+    },
+    {
+      "name": "Vercel",
+      "file": "vercel.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/vercel.svg",
+      "color": "#000000"
+    },
+    {
+      "name": "Docker",
+      "file": "docker.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/docker.svg",
+      "color": "#6172FF"
+    },
+    {
+      "name": "GitHub",
+      "file": "github.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/github.svg",
+      "color": "#181717"
+    },
+    {
+      "name": "Linux",
+      "file": "linux.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/linux.svg",
+      "color": "#FCC624"
+    },
+    {
+      "name": "Cloudflare",
+      "file": "cloudflare.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/cloudflare.svg",
+      "color": "#F38020"
+    },
+    {
+      "name": "Shopify",
+      "file": "shopify.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/shopify.svg",
+      "color": "#7AB55C"
+    },
+    {
+      "name": "WhatsApp",
+      "file": "whatsapp.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/whatsapp.svg",
+      "color": "#25D366"
+    },
+    {
+      "name": "OpenJDK",
+      "file": "openjdk.svg",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/openjdk.svg",
+      "color": "#000000"
+    }
+  ]
+}

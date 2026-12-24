@@ -1,3 +1,5 @@
+import { aboutParagraphs, professionalJourney, caseStudies } from "./portfolio-content"
+
 // Centralized data source for the portfolio
 export interface AboutMeData {
   id: string
@@ -64,66 +66,18 @@ export const portfolioData = {
     email: "mohamedalahiyani@gmail.com",
     location: "Ifrane",
     availability: "Open to opportunities",
-    content:
-      "I'm a passionate software engineer with experience building web applications and digital products. I specialize in frontend development with React and Next.js, but I'm also comfortable working with backend technologies. My journey in tech started with a strong foundation in software development. I've worked with various companies to create intuitive, performant, and accessible digital experiences. When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, and staying up-to-date with the latest industry trends.",
+    content: aboutParagraphs.join("\n\n"),
   } as AboutMeData,
 
-  projects: [
-    {
-      id: "1",
-      title: "E-commerce Platform",
-      description: "A full-stack e-commerce platform built with Next.js, Stripe, and Prisma.",
-      tags: ["Next.js", "TypeScript", "Prisma", "Stripe"],
-      image_url: "/placeholder.svg?height=400&width=600",
-      demo_url: "https://example.com",
-      repo_url: "https://github.com",
-    },
-    {
-      id: "2",
-      title: "Task Management App",
-      description: "A collaborative task management application with real-time updates.",
-      tags: ["React", "Firebase", "Tailwind CSS", "Redux"],
-      image_url: "/placeholder.svg?height=400&width=600",
-      demo_url: "https://example.com",
-      repo_url: "https://github.com",
-    },
-    {
-      id: "3",
-      title: "AI Content Generator",
-      description: "An AI-powered content generation tool using OpenAI's GPT models.",
-      tags: ["Next.js", "OpenAI API", "Node.js", "MongoDB"],
-      image_url: "/placeholder.svg?height=400&width=600",
-      demo_url: "https://example.com",
-      repo_url: "https://github.com",
-    },
-    {
-      id: "4",
-      title: "Fitness Tracker",
-      description: "A mobile-first fitness tracking application with data visualization.",
-      tags: ["React Native", "TypeScript", "D3.js", "Firebase"],
-      image_url: "/placeholder.svg?height=400&width=600",
-      demo_url: "https://example.com",
-      repo_url: "https://github.com",
-    },
-    {
-      id: "5",
-      title: "Weather Dashboard",
-      description: "A beautiful weather dashboard with forecasts and historical data.",
-      tags: ["React", "Weather API", "Chart.js", "Styled Components"],
-      image_url: "/placeholder.svg?height=400&width=600",
-      demo_url: "https://example.com",
-      repo_url: "https://github.com",
-    },
-    {
-      id: "6",
-      title: "Portfolio Website",
-      description: "This portfolio website built with Next.js and Tailwind CSS.",
-      tags: ["Next.js", "Tailwind CSS", "Framer Motion", "TypeScript"],
-      image_url: "/placeholder.svg?height=400&width=600",
-      demo_url: "https://example.com",
-      repo_url: "https://github.com",
-    },
-  ] as Project[],
+  projects: caseStudies.map((project) => ({
+    id: project.slug,
+    title: project.title,
+    description: project.overview,
+    tags: project.tags,
+    image_url: project.image ?? null,
+    demo_url: "",
+    repo_url: "",
+  })) as Project[],
 
   skills: [
     { id: "1", name: "JavaScript", level: 90 },
@@ -140,63 +94,27 @@ export const portfolioData = {
     { id: "12", name: "Git", level: 85 },
   ] as Skill[],
 
-  experience: [
-    {
-      id: "1",
-      title: "Senior Frontend Engineer",
-      company: "Tech Innovations Inc.",
-      period: "2021 - Present",
-      description:
-        "Lead the frontend development team in building a SaaS platform. Implemented new features, improved performance, and mentored junior developers.",
-      start_date: "2021-01-01",
-      end_date: null,
-    },
-    {
-      id: "2",
-      title: "Frontend Developer",
-      company: "Digital Solutions Co.",
-      period: "2019 - 2021",
-      description:
-        "Developed responsive web applications using React and TypeScript. Collaborated with designers and backend engineers to deliver high-quality products.",
-      start_date: "2019-06-01",
-      end_date: "2021-12-31",
-    },
-    {
-      id: "3",
-      title: "Web Developer",
-      company: "Creative Agency",
-      period: "2017 - 2019",
-      description:
-        "Built websites and web applications for various clients. Worked with HTML, CSS, JavaScript, and WordPress.",
-      start_date: "2017-03-01",
-      end_date: "2019-05-31",
-    },
-    {
-      id: "4",
-      title: "Intern",
-      company: "Startup Hub",
-      period: "2016 - 2017",
-      description: "Assisted in developing web applications and learned modern web development practices.",
-      start_date: "2016-09-01",
-      end_date: "2017-02-28",
-    },
-  ] as Experience[],
+  experience: professionalJourney.map((entry, index) => ({
+    ...entry,
+    id: String(index + 1),
+    start_date: null,
+    end_date: null,
+  })) as Experience[],
 
   contactInfo: {
     id: "1",
-    email: "hello@example.com",
-    linkedin_url: "https://www.linkedin.com/in/shinekyawkyawaung/",
-    github_url: "https://github.com/shinekyawkyawaung",
-    instagram_url: "https://twitter.com",
+    email: "mohamedalahiyani@gmail.com",
+    linkedin_url: "https://www.linkedin.com/in/mohamedalahiyani",
+    github_url: "https://github.com/MohamedAlahyani",
+    instagram_url: "https://www.instagram.com/cso__alhiyani/",
     availability_status: "Available for freelance work and full-time opportunities",
   } as ContactInfo,
 
   heroSection: {
     id: "1",
-    headline: "Hi, I'm Shine Kyaw Kyaw Aung",
-    description: "I craft exceptional digital experiences with code, creativity, and a passion for innovation.",
-    profile_picture_url:
-      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/my-avatar-0zxAXW7IyHYZM4TamVo5GKNxtEqBwj.png",
+    headline: "Full-Stack Developer & Software Engineer",
+    description: "Building scalable web applications, business management platforms and automation solutions.",
+    profile_picture_url: "/Alahyani.png",
   } as HeroSection,
 }
 

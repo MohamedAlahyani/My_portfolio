@@ -61,44 +61,27 @@ const degreeTypes = [
 const defaultEducation: Education[] = [
   {
     id: "1",
-    title: "Bachelor of Science in Computer Science",
-    institution: "University Name",
+    title: "BSc in Computer Science",
+    institution: "Al Akhawayn University",
     type: "degree",
     degree: "Bachelor's Degree",
     field: "Computer Science",
-    startDate: "2020-09",
-    endDate: "2024-05",
-    current: false,
-    description:
-      "Building strong technical skills through projects and hands-on learning. Focusing on software development, data structures, algorithms, and databases. Building strong technical skills through projects and hands-on learning.",
-    location: "University Location",
+    startDate: "2023",
+    current: true,
+    description: "Software engineering, algorithms, databases and application development.",
+    location: "Ifrane, Morocco",
   },
   {
     id: "2",
-    title: "Minor in Business Administration",
-    institution: "University Name",
-    type: "degree",
-    degree: "Minor",
-    field: "Business Administration",
-    startDate: "2021-09",
-    endDate: "2024-05",
+    title: "International Exchange Student",
+    institution: "VSB - Technical University of Ostrava",
+    type: "other",
+    field: "Computer networking and cybersecurity",
+    startDate: "2026",
+    endDate: "2026",
     current: false,
-    description:
-      "Complementing technical skills with business acumen, including management, marketing, finance, and entrepreneurship. My technical background.",
-    location: "University Location",
-  },
-  {
-    id: "3",
-    title: "Baccalaureate",
-    institution: "High School Name",
-    type: "degree",
-    degree: "High School Diploma",
-    field: "General Studies",
-    startDate: "2016-09",
-    endDate: "2020-06",
-    current: false,
-    description: "Completed with a specialization in Science (Physics).",
-    location: "High School Location",
+    description: "Computer networking, cybersecurity, Linux infrastructure and enterprise authentication systems.",
+    location: "Czech Republic",
   },
 ]
 
@@ -245,6 +228,7 @@ export default function EducationPage() {
   }
 
   const formatDate = (dateString: string) => {
+    if (/^\d{4}$/.test(dateString)) return dateString
     return new Date(dateString).toLocaleDateString("en-US", { year: "numeric", month: "short" })
   }
 
@@ -516,7 +500,8 @@ export default function EducationPage() {
                       </Label>
                       <Input
                         id="education-start"
-                        type="date"
+                        type="text"
+                          placeholder="YYYY or YYYY-MM-DD"
                         value={formData.startDate}
                         onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
                         className="bg-slate-800 border-slate-700 text-white"
@@ -528,7 +513,8 @@ export default function EducationPage() {
                       </Label>
                       <Input
                         id="education-end"
-                        type="date"
+                        type="text"
+                          placeholder="YYYY or YYYY-MM-DD"
                         value={formData.endDate}
                         onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
                         disabled={formData.current}

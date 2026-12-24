@@ -6,6 +6,7 @@ import { motion } from "framer-motion"
 import { Menu, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { CvLink } from "@/components/cv-link"
 import { useMobile } from "@/hooks/use-mobile"
 
 export function FloatingNav() {
@@ -31,6 +32,7 @@ export function FloatingNav() {
     { name: "Skills", href: "#skills" },
     { name: "Projects", href: "#projects" },
     { name: "Experience", href: "#experience" },
+    { name: "Services", href: "#services" },
     { name: "Contact", href: "#contact" },
   ]
 
@@ -62,6 +64,9 @@ export function FloatingNav() {
                 size="icon"
                 className="text-zinc-400 hover:text-white hover:bg-zinc-700/50"
                 onClick={() => setIsOpen(!isOpen)}
+                aria-label={isOpen ? "Close navigation" : "Open navigation"}
+                aria-expanded={isOpen}
+                aria-controls="mobile-navigation"
               >
                 {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </Button>
@@ -76,18 +81,13 @@ export function FloatingNav() {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className="px-3 py-1 text-sm font-medium text-zinc-400 hover:text-white transition-colors"
+                  className="px-2 py-1 text-sm font-medium text-zinc-400 hover:text-white transition-colors"
                   onClick={handleNavClick}
                 >
                   {item.name}
                 </Link>
               ))}
-              <Button
-                size="sm"
-                className="ml-2 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-pink-500 hover:to-purple-500 border-0"
-              >
-                Resume
-              </Button>
+              <CvLink />
             </div>
           )}
         </div>
@@ -101,7 +101,7 @@ export function FloatingNav() {
           animate={{ opacity: isOpen ? 1 : 0 }}
           transition={{ duration: 0.3 }}
         >
-          <div className="flex flex-col items-center justify-center h-full">
+          <nav id="mobile-navigation" aria-label="Mobile navigation" className="flex flex-col items-center justify-center h-full">
             {navItems.map((item) => (
               <Link
                 key={item.name}
@@ -112,10 +112,8 @@ export function FloatingNav() {
                 {item.name}
               </Link>
             ))}
-            <Button className="mt-6 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-pink-500 hover:to-purple-500 border-0">
-              Resume
-            </Button>
-          </div>
+            <div className="mt-6"><CvLink /></div>
+          </nav>
         </motion.div>
       )}
     </>
