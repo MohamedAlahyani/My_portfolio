@@ -14,6 +14,11 @@ import { serviceGroups, serviceProof, serviceTechnologies, type ServiceGroup } f
 gsap.registerPlugin(useGSAP, ScrollTrigger, Flip)
 
 const revealCopy = "I design and develop complete applications, connect your business tools, and help you take the next step from an idea to software people can use."
+const proofCardPose = (depth: number) => ({
+  x: [0, 20, 34][depth], y: [0, -20, -38][depth],
+  rotation: [-1, 4, 8][depth], scale: [1, .98, .95][depth],
+  zIndex: [10, 5, 1][depth],
+})
 const flows = {
   build: [{ logo: "react", label: "Interface" }, { logo: "nodedotjs", label: "Application" }, { logo: "postgresql", label: "Data" }],
   connect: [{ logo: "shopify", label: "Commerce" }, { logo: "", label: "APIs" }, { logo: "whatsapp", label: "Messaging" }],
@@ -41,6 +46,9 @@ export function ServicesShowcase({ fontClassName }: { fontClassName: string }) {
   const section = useRef<HTMLElement>(null)
   const deck = useRef<HTMLDivElement>(null)
   const proof = useRef<HTMLDivElement>(null)
+  const projectDetails = useRef<HTMLDivElement>(null)
+  const pendingProject = useRef(0)
+  const projectTransition = useRef<gsap.core.Timeline | null>(null)
   const [activeGroup, setActiveGroup] = useState<ServiceGroup["id"] | null>("build")
   const [currentProject, setCurrentProject] = useState(0)
   const [marqueePaused, setMarqueePaused] = useState(false)
@@ -53,12 +61,7 @@ export function ServicesShowcase({ fontClassName }: { fontClassName: string }) {
       const words = section.current?.querySelectorAll(".service-reveal-word")
       if (words?.length) gsap.fromTo(words, { opacity: 0.1 }, { opacity: 1, stagger: 0.06, ease: "none", scrollTrigger: { trigger: section.current?.querySelector(".service-reveal-copy"), start: "top 90%", end: "top 55%", scrub: true } })
       if (context.conditions?.wide) {
-        proof.current?.querySelectorAll<HTMLElement>(".service-proof-layer").forEach((layer, index) => {
-          gsap.fromTo(layer, { y: 64 + index * 22, scale: 0.94 - index * 0.02 }, {
-            y: index * 14, scale: 1 - index * 0.035, ease: "none",
-            scrollTrigger: { trigger: proof.current, start: "top 95%", end: "top 50%", scrub: 0.6 },
-          })
-        })
+        gsap.fromTo(proof.current, { y: 40, opacity: .4 }, { y: 0, opacity: 1, duration: .65, ease: "power3.out", scrollTrigger: { trigger: proof.current, start: "top 92%", once: true } })
       }
     })
     return () => media.revert()
@@ -76,6 +79,50 @@ export function ServicesShowcase({ fontClassName }: { fontClassName: string }) {
     flushSync(() => setActiveGroup(id))
     Flip.from(state, { duration: 0.42, ease: "power3.inOut", scale: true, nested: true, onComplete: () => ScrollTrigger.refresh() })
   })
+
+  const selectProject = contextSafe((nextProject: number, direction: -1 | 1 = 1) => {
+    // Finish an interrupted cycle before beginning another, preserving the physical card identities.
+    projectTransition.current?.progress(1).kill()
+    const previousProject = pendingProject.current
+    if (nextProject === previousProject) return
+    pendingProject.current = nextProject
+    const layers = proof.current?.querySelectorAll<HTMLElement>(".service-proof-layer")
+    const details = projectDetails.current
+    const restoreCardFocus = layers?.[nextProject]?.contains(document.activeElement)
+
+    if (!layers?.length || !details || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      flushSync(() => setCurrentProject(nextProject))
+      if (restoreCardFocus) layers?.[nextProject]?.querySelector<HTMLElement>(".service-proof-hitarea")?.focus({ preventScroll: true })
+      return
+    }
+
+    layers.forEach((layer, index) => gsap.set(layer, proofCardPose((index - previousProject + serviceProof.length) % serviceProof.length)))
+    const outgoing = layers[previousProject]
+    const outgoingDepth = (previousProject - nextProject + serviceProof.length) % serviceProof.length
+    gsap.set(outgoing, { zIndex: 20 })
+    const timeline = gsap.timeline({
+      onComplete: () => {
+        gsap.set(layers, { clearProps: "transform,zIndex" })
+        gsap.set(details, { clearProps: "transform,opacity,visibility" })
+      },
+    })
+    projectTransition.current = timeline
+    timeline
+      .to(outgoing, { yPercent: -115, x: -direction * 40, rotation: -direction * 5, scale: 1, duration: .36, ease: "power2.inOut" }, 0)
+      .set(outgoing, { zIndex: proofCardPose(outgoingDepth).zIndex }, .36)
+      .to(outgoing, { ...proofCardPose(outgoingDepth), yPercent: 0, duration: .4, ease: "power3.out" }, .36)
+      .to(details, { y: -6, autoAlpha: 0, duration: .13, ease: "power2.in" }, 0)
+      .call(() => {
+        flushSync(() => setCurrentProject(nextProject))
+        if (restoreCardFocus) layers[nextProject].querySelector<HTMLElement>(".service-proof-hitarea")?.focus({ preventScroll: true })
+      }, [], .14)
+      .fromTo(details, { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .35, ease: "power2.out", immediateRender: false }, .18)
+    layers.forEach((layer, index) => {
+      if (index !== previousProject) timeline.to(layer, { ...proofCardPose((index - nextProject + serviceProof.length) % serviceProof.length), duration: .6, ease: "power3.inOut" }, .08)
+    })
+  })
+
+  const changeProject = (direction: -1 | 1) => selectProject((pendingProject.current + direction + serviceProof.length) % serviceProof.length, direction)
 
   return (
     <section id="services" className={`services-studio ${fontClassName}`} ref={section} aria-labelledby="services-heading">
@@ -114,16 +161,18 @@ export function ServicesShowcase({ fontClassName }: { fontClassName: string }) {
 
         <section id="service-examples" className="services-proof" aria-labelledby="services-proof-heading">
           <div className="services-proof-copy">
-            <h3 id="services-proof-heading">The work<br />behind the services.</h3>
+            <h3 id="services-proof-heading">The work <br />behind the services.</h3>
             <p>Explore the decisions, architecture and implementation in a real project.</p>
-            <div className="services-project-context" aria-live="polite" aria-atomic="true"><h4>{selectedProject.title}</h4><p>{selectedProject.description}</p><Link href={`/projects/${selectedProject.slug}`}>Read the case study</Link></div>
-            <div className="services-carousel-controls" role="group" aria-label="Project examples"><button type="button" aria-label="Previous project example" onClick={() => setCurrentProject((value) => (value - 1 + serviceProof.length) % serviceProof.length)}><DirectionIcon previous /></button><span aria-live="polite">{currentProject + 1} / {serviceProof.length}</span><button type="button" aria-label="Next project example" onClick={() => setCurrentProject((value) => (value + 1) % serviceProof.length)}><DirectionIcon /></button></div>
+            <div className="services-project-context" aria-live="polite" aria-atomic="true"><div ref={projectDetails}><h4>{selectedProject.title}</h4><p>{selectedProject.description}</p><Link href={`/projects/${selectedProject.slug}`}>Read the case study</Link></div></div>
+            <div className="services-carousel-controls" role="group" aria-label="Project examples"><button type="button" aria-label="Previous project example" onClick={() => changeProject(-1)}><DirectionIcon previous /></button><span aria-live="polite">{currentProject + 1} / {serviceProof.length}</span><button type="button" aria-label="Next project example" onClick={() => changeProject(1)}><DirectionIcon /></button></div>
           </div>
-          <div className="service-proof-stack" ref={proof}>
-            {[0, 1, 2].map((slot) => {
-              const project = serviceProof[(currentProject + slot) % serviceProof.length]
-              const media = <Image src={project.image} alt={slot === 0 ? `${project.title}: ${project.caption}` : ""} width={project.width} height={project.height} sizes="(max-width: 900px) calc(100vw - 64px), (max-width: 1399px) 57vw, 760px" />
-              return <div key={slot} className="service-proof-layer" aria-hidden={slot > 0 ? true : undefined}><figure><>{slot === 0 ? <Link className="service-proof-image" href={`/projects/${project.slug}`} aria-label={`View ${project.title} case study`}>{media}</Link> : <div className="service-proof-image">{media}</div>}</><figcaption>{project.caption}</figcaption></figure></div>
+          <div className="service-proof-stack" ref={proof} role="group" aria-roledescription="carousel" aria-label="Project card deck">
+            {serviceProof.map((project, index) => {
+              const depth = (index - currentProject + serviceProof.length) % serviceProof.length
+              return <div key={project.slug} className="service-proof-layer" data-depth={depth}>
+                <figure aria-hidden={depth > 0 ? true : undefined}><div className="service-proof-image"><Image src={project.image} alt={depth === 0 ? `${project.title}: ${project.caption}` : ""} width={project.width} height={project.height} sizes="(max-width: 900px) calc(100vw - 96px), (max-width: 1399px) 52vw, 710px" /></div><figcaption>{project.caption}</figcaption></figure>
+                {depth === 0 ? <Link className="service-proof-hitarea" href={`/projects/${project.slug}`} aria-label={`View ${project.title} case study`} /> : <button className="service-proof-hitarea" type="button" onClick={() => selectProject(index)} aria-label={`Show ${project.title} project card`} />}
+              </div>
             })}
           </div>
         </section>
