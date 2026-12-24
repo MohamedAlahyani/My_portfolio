@@ -3,9 +3,9 @@
 export const cvUrl: string | null = null
 
 export const aboutParagraphs = [
-  "I'm Mohamed Alahyani, a freelance full-stack developer and Computer Science student at Al Akhawayn University. My international academic experience at VSB–Technical University of Ostrava has broadened my perspective on networking, cybersecurity and Linux infrastructure.",
-  "I work from the business problem through to the complete technical solution: understanding requirements, designing software architecture and databases, and developing applications, integrations and automation workflows. My freelance work spans custom business platforms, e-commerce applications and management dashboards.",
-  "My interests extend to secure application design, enterprise authentication and reliable infrastructure. I'm especially interested in AI-powered applications and SaaS products that turn complex workflows into practical tools for businesses.",
+  "I'm Mohamed Alahyani, a freelance full-stack developer building custom business platforms, e-commerce applications and management dashboards.",
+  "My work covers the full development process: understanding business requirements, designing software architecture and databases, and developing applications, integrations and automation workflows. I help businesses turn complex processes into practical tools that support their daily operations.",
+  "I focus on secure application design, reliable infrastructure and authentication, with a particular interest in AI-powered applications and SaaS products that solve real business problems.",
 ]
 
 export { skillDomains } from "./skills"
